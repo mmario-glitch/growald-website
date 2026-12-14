@@ -3005,3 +3005,7 @@ a.signal-item:hover {
   font-size: 0.9rem;
   color: var(--muted);
 }
+
+/* Tabelle in Textspalte: Spalte darf schrumpfen, Tabelle scrollt seitlich, Abstand zum Text (14.12.2026) */
+.service-body { min-width: 0; }
+.service-body .comparison-wrap { margin: 1.25rem 0 1.5rem; }
