@@ -1,11 +1,11 @@
 // Own booking page in the growald design (own look on purpose, see APP Builder\Nachbau step 4): day -> time -> details -> done. Backend: Vertrieb\Buchungskalender\backend\Code.gs (runs as Mario).
-// Link: termin.html?utm_source=<code>[&utm_content=<place>][&lang=en] · manage: termin.html#t=<token>
+// Link: termin.html?utm_source=<code>[&utm_content=<place>][&lang=en] · applicants: termin.html?job=<code> (codes only in the backend) · manage: termin.html#t=<token>
 const ADRESSE = "https://script.google.com/macros/s/AKfycbyNFfOE4MCvqRpg43RTkBNJ5XHDCFJi4fKGMOYIeh_go90NXx8q52nW5ReVd2kcPZmI/exec";   // https://script.google.com/macros/s/.../exec
 
 (() => {
   const q = new URLSearchParams(location.search), lokal = ["127.0.0.1", "localhost"].includes(location.hostname);
   const basis = lokal && q.get("test") ? "http://127.0.0.1:8791/" : ADRESSE;
-  const token = (location.hash.match(/^#t=([\w.-]+)$/) || [])[1], einmal = q.get("einmal") || "";
+  const token = (location.hash.match(/^#t=([\w.-]+)$/) || [])[1], einmal = q.get("einmal") || "", job = q.get("job") || "";
   const $ = (id) => document.getElementById(id);
   const TEXT = {
     de: { andere: "English", titel: "Gespräch mit Growald", min: " Minuten", meet: "Video über Google Meet", online: "Online",
@@ -33,8 +33,15 @@ const ADRESSE = "https://script.google.com/macros/s/AKfycbyNFfOE4MCvqRpg43RTkBNJ
       w: { thema: ["AI agents and automation", "Amazon and e-commerce (ads, listings, videos)", "Referrals and networking", "Sourcing and suppliers", "Something else"] },
       e: { belegt: "That time was just taken. Please choose another one.", schon: "Two meetings are already booked with this email. Use the link in the invitation to reschedule.", voll: "That does not work right now. Please try again later.", link: "Please enter links only in the company website field.", weg: "This meeting no longer exists.", vorbei: "This meeting is already over.", einmal: "This link has already been used.", ungueltig: "The link is incomplete. Please open the link from your invitation.", technik: "Send a short email to info@growald-agency.de and we will find a slot." } }
   };
-  let sp = q.get("lang") || (/^de/i.test(navigator.language) ? "de" : "en"); if (!TEXT[sp]) sp = "de";
-  let T, info = { dauer: 30, ort: { art: "meet" }, felder: [], pflicht: [], gaeste: 0 }, zeiten = [], nachTag = {}, tag = null, zeit = null, monat = null, schiebt = false, eigener = null, abschluss = null, schritt = "laden";
+  const BEWERBUNG = {   // applicants see these instead
+    de: { titel: "Bewerbungsgespräch mit Mario Moosbauer", text: "Danke für deine Bewerbung. In diesem Videogespräch lernen wir uns kennen und sprechen über die Stelle und deine Erfahrung.\n\nIch freue mich auf unser Gespräch!",
+      keine: "Gerade sind keine Zeiten frei. Antworte kurz auf unsere Nachricht, dann finden wir einen Termin.", hinweis: 'Deine Angaben nutzen wir nur für deine Bewerbung und diesen Termin. Mehr in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.', f: { rolle: "Auf welche Stelle bewirbst du dich?" },
+      e: { link: "Bitte keine Internetadressen eintragen.", ungueltig: "Der Link ist unvollständig. Bitte öffne den Link aus unserer Nachricht.", technik: "Antworte kurz auf unsere Nachricht, dann finden wir einen Termin." } },
+    en: { titel: "Job interview with Mario Moosbauer", text: "Thank you for your application. In this video call we get to know each other and talk about the role and your experience.\n\nI look forward to meeting you!",
+      keine: "All times are taken right now. Please reply to our message and we will find a slot.", hinweis: 'We use these details only for your application and this meeting. More in our <a href="en/privacy-policy.html" target="_blank" rel="noopener">privacy policy</a>.', f: { rolle: "What role are you applying for?" },
+      e: { link: "Please do not enter web addresses.", ungueltig: "The link is incomplete. Please open the link from our message.", technik: "Please reply to our message and we will find a slot." } } };
+  let sp = q.get("lang") || (!job && /^de/i.test(navigator.language) ? "de" : "en"); if (!TEXT[sp]) sp = "de";
+  let T, info = { bewerbung: !!job, dauer: 30, ort: { art: "meet" }, felder: [], pflicht: [], gaeste: 0 }, zeiten = [], nachTag = {}, tag = null, zeit = null, monat = null, schiebt = false, eigener = null, abschluss = null, schritt = "laden";
   let zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   // all dates are shown in the chosen time zone, not the one of the device
@@ -49,7 +56,7 @@ const ADRESSE = "https://script.google.com/macros/s/AKfycbyNFfOE4MCvqRpg43RTkBNJ
   const rufe = async (d) => {
     if (!basis) return { fehler: "technik" };
     try {   // text/plain keeps this a simple request: Apps Script cannot answer a CORS preflight
-      const r = await fetch(d ? basis : `${basis}?` + (schiebt ? `t=${token}` : `einmal=${encodeURIComponent(einmal)}`), d ? { method: "POST", body: JSON.stringify(d) } : {});
+      const r = await fetch(d ? basis : `${basis}?` + (schiebt ? `t=${token}` : `job=${encodeURIComponent(job)}&einmal=${encodeURIComponent(einmal)}`), d ? { method: "POST", body: JSON.stringify(d) } : {});
       return await r.json();
     } catch (e) { return { fehler: "technik" }; }
   };
@@ -68,7 +75,7 @@ const ADRESSE = "https://script.google.com/macros/s/AKfycbyNFfOE4MCvqRpg43RTkBNJ
   $("zurueck").onclick = () => { melde(""); if (history.state && history.state.s === schritt) return history.back(); if (schritt === "zeit") tag = zeit = null; setze(schritt === "details" ? "zeit" : "tag"); kalender(); };
 
   function texte() {
-    T = TEXT[sp]; document.documentElement.lang = sp; document.title = T.titel + " | growald";
+    T = TEXT[sp]; const b = BEWERBUNG[sp]; if (info.bewerbung) T = { ...T, ...b, titel: (info.titel || {})[sp] || b.titel, f: { ...T.f, ...b.f }, e: { ...T.e, ...b.e } }; document.documentElement.lang = sp; document.title = T.titel + " | growald";
     for (const [id, t] of Object.entries({ titel: T.titel, dauer: info.dauer + T.min, ort: info.ort.art === "meet" ? T.meet : info.ort.art === "vorort" ? info.ort.text : T.online, text: T.text, impressum: T.impressum, schutz: T.schutz, sprache: T.andere, hwahl: T.wahl, lzone: T.zone,
       hdetails: schiebt ? T.neuzeit : T.details, senden: schiebt ? T.schieben : T.senden, hverwalten: T.dein, tzurueck: T.zurueck, weiter: T.weiter, s1: T.schritte[0], s2: T.schritte[1], s3: T.schritte[2], neu: T.neu, absagen: T.absagen })) $(id).textContent = t;
     blatt(); if (abschluss) [$("hfertig").textContent, $("tfertig").textContent] = { neu: [T.fertig, T.mail], verschoben: [T.verschoben, T.mail], abgesagt: [T.abgesagt, T.abtext] }[abschluss];
@@ -151,7 +158,7 @@ const ADRESSE = "https://script.google.com/macros/s/AKfycbyNFfOE4MCvqRpg43RTkBNJ
   async function lade() {
     setze("laden"); melde(""); monat = tag = zeit = null; kalender();
     const r = await rufe();
-    if (!r.ok) return melde(T.e[r.fehler === "einmal" ? "einmal" : "technik"], true);
+    if (!r.ok) return melde(T.e[["einmal", "ungueltig"].includes(r.fehler) ? r.fehler : "technik"], true);
     info = r; zeiten = r.zeiten.map((z) => new Date(z)); sortiere(); monat = null; texte(); setze("tag"); kalender();
     if (!zeiten.length) melde(T.keine);
   }
@@ -165,7 +172,7 @@ const ADRESSE = "https://script.google.com/macros/s/AKfycbyNFfOE4MCvqRpg43RTkBNJ
     const { name, mail, firma2, gaeste, ...werte } = Object.fromEntries(new FormData(f));
     $("senden").disabled = true; $("senden").textContent = T.sende;
     const r = await rufe(schiebt ? { aktion: "verschieben", t: token, start: zeit.toISOString() }
-      : { aktion: "buchen", start: zeit.toISOString(), name, mail, firma2, werte, gaeste: (gaeste || "").split(/[\s,;]+/).filter(Boolean), einmal, sprache: sp, zone, code: q.get("utm_source") || "", stelle: q.get("utm_content") || "" });
+      : { aktion: "buchen", start: zeit.toISOString(), name, mail, firma2, werte, gaeste: (gaeste || "").split(/[\s,;]+/).filter(Boolean), job, einmal, sprache: sp, zone, code: q.get("utm_source") || "", stelle: q.get("utm_content") || "" });
     $("senden").disabled = false; $("senden").textContent = schiebt ? T.schieben : T.senden;
     if (r.ok && !schiebt && /^https:\/\//.test(info.weiter || "")) { location.href = info.weiter; return; }
     if (r.ok) return ende(schiebt ? "verschoben" : "neu");
