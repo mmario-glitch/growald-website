@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="growald-sprache" content="nur-de"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#fffdf8"><meta property="og:title" content="Termin mit Mario Moosbauer | growald"><meta property="og:image" content="https://growald-agency.de/assets/og.jpg"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="termin.css"><title>Termin mit Mario Moosbauer | growald</title>
+</head>
+<body>
+<header><a class="marke" href="index.html" aria-label="growald"><span aria-hidden="true"></span>growald</a><button type="button" id="sprache"></button></header>
+<main id="karte" data-schritt="laden">
+  <aside>
+    <div class="kopf"><img src="assets/mario-moosbauer.jpg" alt="" width="84" height="84"><div><h1 id="titel"></h1><p class="wer">Mario Moosbauer</p></div></div>
+    <ul class="daten">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="dauer"></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="m15.500 10.500 6-3v9l-6-3"/></svg><span id="ort"></span></li>
+      <li id="zwann" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 2.800V6m8-3.200V6"/></svg><span id="wann"></span></li>
+      <li id="zzone" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/></svg><span id="wzone"></span></li>
+    </ul>
+    <p id="text"></p>
+  </aside>
+  <div class="arbeit">
+    <ol id="schritte"><li id="s1"></li><li id="s2"></li><li id="s3"></li></ol>
+    <button type="button" id="zurueck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span id="tzurueck"></span></button>
+    <p id="meldung" role="status" aria-live="polite"></p>
+    <section id="wahl">
+      <h2 id="hwahl"></h2>
+      <div class="kal">
+        <div class="monat"><h3 id="monat" aria-live="polite"></h3><button type="button" class="pfeil" id="vor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 6-6 6 6 6"/></svg></button><button type="button" class="pfeil" id="nach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 6 6 6-6 6"/></svg></button></div>
+        <div id="tage"></div>
+        <label class="zone"><b id="lzone"></b><select id="zone"></select></label>
+      </div>
+      <div class="uhr"><h3 id="tagtitel"></h3><div id="zeiten"></div></div>
+      <div id="auswahl" hidden><p id="gewaehlt"></p><button type="button" class="haupt" id="weiter"></button></div>
+    </section>
+    <section id="details">
+      <h2 id="hdetails"></h2>
+      <form id="formular" novalidate>
+        <div id="felder"></div>
+        <div class="falle" aria-hidden="true"><label>Firma 2<input name="firma2" tabindex="-1" autocomplete="off"></label></div>
+        <p id="hinweis"></p>
+        <button class="haupt" id="senden" type="submit"></button>
+      </form>
+    </section>
+    <section id="fertig">
+      <p id="blatt" aria-hidden="true"><span id="bmonat"></span><b id="btag"></b><span id="buhr"></span></p>
+      <div><h2 id="hfertig" tabindex="-1"></h2><p id="tfertig"></p></div>
+    </section>
+    <section id="verwalten"><h2 id="hverwalten"></h2><div><button class="haupt" type="button" id="neu"></button><button class="neben" type="button" id="absagen"></button></div></section>
+    <noscript>Bitte JavaScript einschalten oder an info@growald-agency.de schreiben.</noscript>
+  </div>
+</main>
+<footer><a id="impressum" href="impressum.html"></a><a id="schutz" href="datenschutz.html"></a></footer>
+<script src="termin.js"></script>
+</body>
+</html>
