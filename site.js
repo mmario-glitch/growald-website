@@ -110,7 +110,7 @@ document.querySelectorAll("[data-year]").forEach((node) => {
   document.addEventListener("click", (e) => {
     const link = e.target.closest && e.target.closest("a[href]");
     if (!link || !window.gtag) return;
-    if (/calendly\.com/.test(link.href)) window.gtag("event", "termin_klick", { link_url: link.href });
+    if (/calendly\.com|\/termin\.html/.test(link.href)) window.gtag("event", "termin_klick", { link_url: link.href });
     else if (link.href.startsWith("mailto:")) window.gtag("event", "mail_klick", { link_url: link.href.split("?")[0] });
   });
 
