@@ -96,6 +96,12 @@ document.querySelectorAll("[data-year]").forEach((node) => {
   document.head.appendChild(style);
 
   const footerLinks = document.querySelectorAll(".site-footer .footer-links");
+  if (footerLinks[1] && !location.pathname.includes("/en/")) {
+    const v = document.createElement("a");
+    v.href = "vorlagen.html";
+    v.textContent = "Kostenlose Vorlagen";
+    footerLinks[1].appendChild(v);
+  }
   const host = footerLinks[footerLinks.length - 1];
   if (host) {
     const b = document.createElement("button");

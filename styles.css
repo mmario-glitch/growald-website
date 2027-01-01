@@ -2904,6 +2904,33 @@ li {
   color: var(--forest-950);
 }
 
+/* --- Vorlagen + Newsletter (27.11.2026) --- */
+.vorlagen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.vorlage-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); padding: 1.4rem; }
+.vorlage-card img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.vorlage-card h3 { margin: 1.1rem 0 0.2rem; }
+.vorlage-card small { color: var(--muted); }
+.vorlage-card p { margin: 0.7rem 0 1.2rem; flex: 1; }
+.nl-form { display: grid; gap: 1rem; max-width: 560px; }
+.nl-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+.nl-form legend, .nl-form label.nl-feld > span { font-weight: 600; color: var(--ink); margin-bottom: 0.3rem; display: block; }
+.nl-form label.nl-wahl { display: flex; gap: 0.6rem; align-items: flex-start; line-height: 1.45; }
+.nl-form label.nl-wahl input { margin-top: 0.25rem; flex: none; width: 1.05rem; height: 1.05rem; }
+.nl-form input[type=email], .nl-form input[type=text] { width: 100%; font: inherit; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); }
+.nl-form input[type=email]:focus, .nl-form input[type=text]:focus { outline: 2px solid var(--forest-600); outline-offset: 1px; }
+.nl-hinweis { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.nl-falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.nl-meldung { margin: 0; padding: 0.9rem 1.1rem; border-radius: 12px; font-weight: 600; }
+.nl-meldung.ok { background: var(--lime-soft); color: var(--forest-950); }
+.nl-meldung.fehler { background: #fbe9e4; color: #7a2a14; }
+.contact-card.dark .nl-form legend, .contact-card.dark .nl-form label.nl-feld > span { color: var(--white); }
+.contact-card.dark .nl-hinweis { color: #b4c2b8; }
+.contact-card.dark .nl-hinweis a { color: var(--lime); }
+.vorlagen-hinweis { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); padding: clamp(1.4rem, 4vw, 2.2rem); display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.vorlagen-hinweis h2 { margin: 0 0 0.4rem; font-size: 1.35rem; }
+.vorlagen-hinweis p { margin: 0; max-width: 46rem; }
+@media (max-width: 900px) { .vorlagen-grid { grid-template-columns: 1fr; } }
+
 a {
   text-underline-offset: 0.18em;
 }
